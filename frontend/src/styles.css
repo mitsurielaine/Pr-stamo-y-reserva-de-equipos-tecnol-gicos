@@ -1,0 +1,103 @@
+:root {
+  --azul: #1f4e8c;
+  --azul-claro: #d9e2f3;
+  --gris: #808080;
+  --gris-claro: #f4f6fa;
+  --verde: #2e7d32;
+  --rojo: #c62828;
+  --ambar: #b26a00;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+  color: #1c2430;
+  background: var(--gris-claro);
+}
+
+button {
+  background: var(--azul);
+  color: #fff;
+  border: none;
+  padding: 0.45rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+button:hover { opacity: 0.92; }
+button:disabled { opacity: 0.6; cursor: default; }
+button.secundario { background: #fff; color: var(--azul); border: 1px solid var(--azul); }
+
+input, select {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #c3ccd8;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.centrado { display: grid; place-items: center; height: 100vh; }
+
+/* Login */
+.login { display: grid; place-items: center; min-height: 100vh; }
+.tarjeta {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.tarjeta h1 { margin: 0; font-size: 1.3rem; color: var(--azul); }
+.subtitulo { margin: 0; color: var(--gris); font-size: 0.85rem; }
+.tarjeta label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; }
+
+/* App */
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 0.8rem 1.5rem;
+  border-bottom: 2px solid var(--azul-claro);
+}
+.tabs { display: inline-flex; gap: 0.5rem; margin-left: 1.5rem; }
+.tabs button { background: transparent; color: var(--gris); }
+.tabs button.activo { color: var(--azul); font-weight: 600; border-bottom: 2px solid var(--azul); border-radius: 0; }
+.usuario { display: flex; align-items: center; gap: 0.8rem; font-size: 0.85rem; }
+
+main { padding: 1.5rem; max-width: 1000px; margin: 0 auto; }
+h2 { color: var(--azul); }
+
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+th, td { padding: 0.6rem 0.8rem; text-align: left; border-bottom: 1px solid #e4e9f0; font-size: 0.9rem; }
+th { background: var(--azul-claro); font-weight: 600; }
+.vacio { text-align: center; color: var(--gris); padding: 1.2rem; }
+
+.estado { padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+.estado.DISPONIBLE, .estado.APROBADA, .estado.DEVUELTA { background: #e3f2e4; color: var(--verde); }
+.estado.FUERA_DE_SERVICIO, .estado.RECHAZADA, .estado.CANCELADA { background: #fde3e3; color: var(--rojo); }
+.estado.PENDIENTE, .estado.ENTREGADA { background: #fcefd6; color: var(--ambar); }
+
+.fila-form { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.acciones-fila { display: flex; gap: 0.4rem; }
+.filtro { display: inline-flex; gap: 0.5rem; align-items: center; margin-bottom: 1rem; font-size: 0.85rem; }
+
+.error { color: var(--rojo); font-size: 0.85rem; }
+.exito { color: var(--verde); font-size: 0.9rem; }
+
+/* Modal */
+.modal-fondo {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4);
+  display: grid; place-items: center;
+}
+.modal {
+  background: #fff; padding: 1.5rem; border-radius: 12px; width: 340px;
+  display: flex; flex-direction: column; gap: 0.6rem;
+}
+.modal h3 { margin: 0; color: var(--azul); }
+.modal label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; }
+.acciones { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.5rem; }

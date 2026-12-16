@@ -1,0 +1,18 @@
+# PostgreSQL para desarrollo local.
+# Arrancar con:  docker compose up -d
+# Coincide con los valores por defecto de backend/src/main/resources/application.yml
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: prestamos-db
+    environment:
+      POSTGRES_DB: prestamos
+      POSTGRES_USER: prestamos
+      POSTGRES_PASSWORD: prestamos
+    ports:
+      - "5432:5432"
+    volumes:
+      - prestamos_pgdata:/var/lib/postgresql/data
+
+volumes:
+  prestamos_pgdata:
