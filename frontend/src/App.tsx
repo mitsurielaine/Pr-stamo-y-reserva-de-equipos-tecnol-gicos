@@ -9,6 +9,11 @@ export default function App() {
   const { usuario, cargando, cerrarSesion } = useAuth();
   const [vista, setVista] = useState<'catalogo' | 'solicitudes'>('catalogo');
 
+  async function salir() {
+    await cerrarSesion();
+    setVista('catalogo');
+  }
+
   if (cargando) {
     return <div className="centrado">Cargando...</div>;
   }
@@ -35,7 +40,7 @@ export default function App() {
         </div>
         <div className="usuario">
           <span>{usuario.username} ({usuario.rol})</span>
-          <button className="secundario" onClick={cerrarSesion}>Salir</button>
+          <button className="secundario" onClick={salir}>Salir</button>
         </div>
       </header>
 
