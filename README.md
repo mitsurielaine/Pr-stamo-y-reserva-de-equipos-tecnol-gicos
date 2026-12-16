@@ -10,7 +10,8 @@ solicitudes desde la reserva hasta la devolución. Proyecto de la Unidad 5 de
 - **Arquitectura:** Hexagonal (`domain`, `application`, `ports`/`adapters`) con
   enfoque **Functional Core / Imperative Shell**.
 
----
+---- **Integrante:** Joseph Gonzalez
+
 
 ## 1. Arquitectura
 
